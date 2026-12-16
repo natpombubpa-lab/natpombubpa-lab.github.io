@@ -109,7 +109,8 @@ def yaml_scalar(text):
 
 def entry_text(work):
     lines = [f"- id: doi:{work['doi']}", "  extra-links:", "    - type: journal"]
-    tags = [k.get("display_name") for k in (work.get("keywords") or []) if k.get("display_name")]
+    keywords = sorted(work.get("keywords") or [], key=lambda k: k.get("score") or 0, reverse=True)
+    tags = [k.get("display_name") for k in keywords if k.get("display_name")]
     tags = tags[:MAX_TAGS]
     if tags:
         lines.append("  tags:")
