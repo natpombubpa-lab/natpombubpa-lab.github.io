@@ -1,0 +1,4 @@
+# DOIs the publications agent should never propose for the Publications page.
+# One per line, for example:
+# - 10.5281/zenodo.22790319
+[]

@@ -1,3 +1,33 @@
+- id: doi:10.1016/j.rsma.2026.105696
+  extra-links:
+    - type: journal
+  tags:
+    - "Fusarium keratoplasticum"
+    - "minimum inhibitory concentration"
+    - "antifungal susceptibility"
+    - "Gulf of Thailand"
+    - "ocean currents"
+
+- id: doi:10.1016/j.isci.2026.118091
+  extra-links:
+    - type: journal
+  tags:
+    - "pipecolic acid"
+    - "S-adenosylhomocysteine"
+    - "biological soil crusts"
+    - "osmolytes"
+    - "Ascomycota"
+
+- id: doi:10.1016/j.biortech.2026.135936
+  extra-links:
+    - type: journal
+  tags:
+    - "polycyclic aromatic hydrocarbons"
+    - "pyrene degradation"
+    - "biofilm structure"
+    - "colony morphotypes"
+    - "cell envelope remodeling"
+
 - id: doi:10.1007/s00114-026-02134-y
   image: https://media.springernature.com/w120/springer-static/cover-hires/journal/114?as=webp
   extra-links:

@@ -1,5 +1,71 @@
 # GENERATED AUTOMATICALLY, DO NOT EDIT
 
+- id: doi:10.1016/j.rsma.2026.105696
+  title: 'Ocean current patterns in coastal fungal communities: WHO fungal priority
+    pathogens and antifungal susceptibility in the Gulf of Thailand'
+  authors:
+  - Pran Panyakong
+  - Syahriar Nur Maulana Malik Ibrahim
+  - Thai Udomsub
+  - Thitiphat Bussabongphaitoon
+  - Sarunputhr Techasiripaiboon
+  - Nuttapon Pombubpa
+  publisher: Regional Studies in Marine Science
+  date: '2026-12-01'
+  link: https://doi.org/hcxgxq
+  extra-links:
+  - type: journal
+  tags:
+  - Fusarium keratoplasticum
+  - minimum inhibitory concentration
+  - antifungal susceptibility
+  - Gulf of Thailand
+  - ocean currents
+- id: doi:10.1016/j.isci.2026.118091
+  title: 'From osmolytes to oxidative stress: Temporal exometabolite shifts and microbial
+    community responses in rehydrated biocrusts'
+  authors:
+  - Teeratat Kaewjon
+  - Nicole Pietrasiak
+  - Paul De Ley
+  - Jason E. Stajich
+  - Nuttapon Pombubpa
+  publisher: iScience
+  date: '2026-11-01'
+  link: https://doi.org/hcxgxr
+  extra-links:
+  - type: journal
+  tags:
+  - pipecolic acid
+  - S-adenosylhomocysteine
+  - biological soil crusts
+  - osmolytes
+  - Ascomycota
+- id: doi:10.1016/j.biortech.2026.135936
+  title: Integrating real-time imaging and transcriptomics reveals morphotype-associated
+    differences in biofilm architecture and pyrene removal by Mycolicibacterium parafortuitum
+  authors:
+  - Kallayanee Naloka
+  - Satoko Suzuki
+  - Felipe Vejarano
+  - Prinpida Sonthiphand
+  - Nuttapon Pombubpa
+  - Kenshi Suzuki
+  - Chiho Suzuki-Minakuchi
+  - Masaki Shintani
+  - Hideaki Nojiri
+  - Onruthai Pinyakong
+  publisher: Bioresource Technology
+  date: '2027-01-01'
+  link: https://doi.org/hcxgxs
+  extra-links:
+  - type: journal
+  tags:
+  - polycyclic aromatic hydrocarbons
+  - pyrene degradation
+  - biofilm structure
+  - colony morphotypes
+  - cell envelope remodeling
 - id: doi:10.1007/s00114-026-02134-y
   title: Predicting the absence of World Health Organization fungal priority pathogens
     in agricultural soils using machine learning and ITS metabarcoding
