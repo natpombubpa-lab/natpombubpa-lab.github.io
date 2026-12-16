@@ -1,0 +1,101 @@
+name: News agent
+
+# Drafts bilingual (English + Thai) news posts and opens one draft pull
+# request per item. Nothing goes live until someone merges it.
+#  - Every morning: checks the lab's Bluesky account for new posts.
+#  - When a member opens an issue titled "[News] ..." (the "News item"
+#    issue form): turns that note into a post.
+# Claude writes the text if the ANTHROPIC_API_KEY repository secret is set.
+
+on:
+  schedule:
+    - cron: "0 2 * * *" # every day at 02:00 UTC = 09:00 in Bangkok
+  workflow_dispatch: # run it any time from the Actions tab
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: news-agent-${{ github.event.issue.number || 'bluesky' }}
+  cancel-in-progress: false
+
+jobs:
+  bluesky:
+    if: github.event_name != 'issues'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        run: pip install --upgrade pyyaml anthropic
+
+      # Remembers posts Claude judged "not news" so they aren't checked again.
+      - name: Restore memory of skipped posts
+        uses: actions/cache/restore@v4
+        with:
+          path: .news-agent-cache
+          key: news-agent-${{ github.run_id }}
+          restore-keys: news-agent-
+
+      - name: Draft news from new Bluesky posts
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python news-agent.py bluesky
+
+      - name: Save memory of skipped posts
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .news-agent-cache
+          key: news-agent-${{ github.run_id }}
+
+  issue:
+    # Only for "[News]" issues from people with access to this repository.
+    if: >-
+      github.event_name == 'issues' &&
+      startsWith(github.event.issue.title, '[News]') &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        run: pip install --upgrade pyyaml anthropic
+
+      - name: Draft news from the issue
+        id: draft
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python news-agent.py issue
+
+      - name: Link the pull request on the issue
+        if: steps.draft.outputs.pull_request_url != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ steps.draft.outputs.pull_request_url }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/issues/${ISSUE}/comments" \
+            -f body="The news agent drafted this as a post: ${PR_URL}. Merge it to publish, or close it to drop it."

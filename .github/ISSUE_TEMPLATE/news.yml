@@ -1,0 +1,26 @@
+name: News item
+description: Write a short note and the news agent turns it into an English and Thai post for the News page.
+title: "[News] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write a few lines about what happened. The news agent drafts the post in English and Thai and opens a pull request. Nothing is published until you merge it.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Who, what, where. Names, award or talk titles and links help.
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: When did it happen?
+      description: Date as YYYY-MM-DD. Leave empty to use today.
+      placeholder: "2026-12-16"
+  - type: textarea
+    id: photos
+    attributes:
+      label: Photos
+      description: Drag photos here. They are copied into images/blog/.
