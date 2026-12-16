@@ -1,0 +1,29 @@
+# Settings for the news agent (news-agent.py, run by
+# .github/workflows/news-agent.yaml). Change them here; no code edits needed.
+
+# The lab's Bluesky account. Its own posts can become news items.
+bluesky: natpombubpa-lab.bsky.social
+
+# Never draft news from Bluesky posts made before this date.
+start_date: 2026-11-20
+
+# Only look at posts from the last this-many days.
+max_age_days: 30
+
+# Posts shorter than this (in characters) are skipped unless they have photos.
+min_characters: 100
+
+# Put this word in a Bluesky post to keep it off the News page.
+skip_hashtag: "#nonews"
+
+# At most this many pull requests per daily run.
+max_items_per_run: 5
+
+# Who news posts are credited to (the person behind the lab's accounts).
+# default_member is the file name in _members without ".md".
+default_author: Nuttapon Pombubpa
+default_member: nat-pombubpa
+
+# Claude model that writes the English and Thai text.
+model: claude-opus-5-5
+effort: medium

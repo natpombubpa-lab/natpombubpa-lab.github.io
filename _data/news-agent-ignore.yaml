@@ -1,0 +1,5 @@
+# Bluesky posts the news agent should never turn into news.
+# Paste the post's link, one per line, for example:
+# - https://bsky.app/profile/natpombubpa-lab.bsky.social/post/3mabcdefghi2x
+# Closing the agent's pull request without merging does the same thing.
+[]
