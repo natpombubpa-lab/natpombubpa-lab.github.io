@@ -1,0 +1,73 @@
+name: Publications agent
+
+# Once a week, look for new papers linked to the PI's ORCID and, if any are
+# missing from the Publications page, open a draft pull request that adds
+# them. Nothing goes live until someone merges that pull request.
+
+on:
+  schedule:
+    - cron: "0 1 * * 1" # Mondays 01:00 UTC = 08:00 in Bangkok
+  workflow_dispatch: # lets you run it any time from the Actions tab
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  find-new-publications:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        run: pip install --upgrade pyyaml manubot
+
+      - name: Find papers missing from the site
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          OPENALEX_MAILTO: ${{ secrets.OPENALEX_MAILTO }}
+          SUMMARY_FILE: ${{ runner.temp }}/new-papers.md
+        run: |
+          python find-new-publications.py
+          if [ -s "$SUMMARY_FILE" ]; then echo "found=true" >> "$GITHUB_OUTPUT"; fi
+        id: find
+
+      - name: Build citations for the new papers
+        if: steps.find.outputs.found == 'true'
+        run: python auto-cite.py
+
+      - name: Prepare pull request text
+        if: steps.find.outputs.found == 'true'
+        id: summary
+        run: |
+          {
+            echo 'body<<EOF_BODY'
+            echo 'The publications agent found these papers linked to your ORCID that are not on the Publications page yet:'
+            echo
+            cat "${{ runner.temp }}/new-papers.md"
+            echo
+            echo 'Each one is added to the top of `_data/sources.yaml`, with OpenAlex keywords as starting tags, and `_data/citations.yaml` is rebuilt so the diff shows the formatted citation.'
+            echo
+            echo 'Before merging you can edit the tags or add an `image:` line. To stop a paper from being proposed again, add its DOI to `_data/publication-agent-ignore.yaml` and close this pull request.'
+            echo 'EOF_BODY'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Open or update a draft pull request
+        if: steps.find.outputs.found == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: agent/new-publications
+          delete-branch: true
+          draft: true
+          add-paths: |
+            _data/sources.yaml
+            _data/citations.yaml
+          commit-message: "Add new publications found by the publications agent"
+          title: "New publications for the Publications page"
+          body: ${{ steps.summary.outputs.body }}
