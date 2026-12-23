@@ -68,6 +68,12 @@ twitter:
   tooltip: Twitter
   link: https://twitter.com/$LINK
 
+bluesky:
+  icon: bluesky-logo.svg
+  text: Bluesky
+  tooltip: Bluesky
+  link: https://bsky.app/profile/$LINK
+
 facebook:
   icon: fab fa-facebook
   text: Facebook
